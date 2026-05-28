@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KisanMitra – Smart Crop Advisory</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       NAVIGATION BAR
+  ========================================================== -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <div class="logo-icon">🌾</div>
+      KisanMitra
+    </a>
+    <div class="nav-links">
+      <button class="nav-btn active"  onclick="showPage('home')">Home</button>
+      <button class="nav-btn"         onclick="showPage('advisory')">Crop Advisory</button>
+      <button class="nav-btn"         onclick="showPage('disease')">Disease Check</button>
+      <button class="nav-btn"         onclick="showPage('market')">Market</button>
+      <button class="nav-btn"         onclick="showPage('chat')">AI Chat</button>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       PAGE: HOME
+  ========================================================== -->
+  <div class="page active" id="page-home">
+
+    <!-- Hero Section -->
+    <div class="hero">
+      <div class="hero-badge">🌿 Powered by AI</div>
+      <h1>Smart Farming for<br /><span>Every Indian Farmer</span></h1>
+      <p>
+        Get AI-powered crop recommendations, disease detection, live market prices,
+        and government scheme info — all in one place.
+      </p>
+      <button class="btn btn-primary" onclick="showPage('advisory')">
+        🌱 Get Crop Advisory
+      </button>
+      &nbsp;
+      <button class="btn btn-outline" onclick="showPage('chat')">
+        💬 Ask AI Assistant
+      </button>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="feature-grid">
+      <div class="feature-card" onclick="showPage('advisory')">
+        <div class="feature-icon">🌾</div>
+        <h3>Crop Advisory</h3>
+        <p>AI recommendations based on soil, season &amp; location</p>
+      </div>
+      <div class="feature-card" onclick="showPage('disease')">
+        <div class="feature-icon">🔬</div>
+        <h3>Disease Detection</h3>
+        <p>Upload crop photo or describe symptoms for diagnosis</p>
+      </div>
+      <div class="feature-card" onclick="showPage('market')">
+        <div class="feature-icon">📊</div>
+        <h3>Market Prices</h3>
+        <p>Live mandi rates and price trend analysis</p>
+      </div>
+      <div class="feature-card" onclick="showPage('chat')">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Kisan Chat</h3>
+        <p>Ask any farming question in plain language</p>
+      </div>
+      <div class="feature-card" onclick="showPage('market')">
+        <div class="feature-icon">🏛️</div>
+        <h3>Govt Schemes</h3>
+        <p>PM-KISAN, Fasal Bima, subsidies &amp; more</p>
+      </div>
+      <div class="feature-card" onclick="showPage('advisory')">
+        <div class="feature-icon">🌤️</div>
+        <h3>Weather Impact</h3>
+        <p>Sow/harvest timing based on local weather</p>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="card mt-2">
+      <div class="card-title">📍 Quick Stats for Indian Agriculture</div>
+      <div class="weather-grid">
+        <div class="weather-stat">
+          <div class="w-icon">👨‍🌾</div>
+          <div class="w-val">86%</div>
+          <div class="w-label">Small &amp; Marginal Farmers</div>
+        </div>
+        <div class="weather-stat">
+          <div class="w-icon">🌾</div>
+          <div class="w-val">23</div>
+          <div class="w-label">Major Kharif Crops</div>
+        </div>
+        <div class="weather-stat">
+          <div class="w-icon">💧</div>
+          <div class="w-val">60%</div>
+          <div class="w-label">Rain-fed Agriculture</div>
+        </div>
+        <div class="weather-stat">
+          <div class="w-icon">🏛️</div>
+          <div class="w-val">12+</div>
+          <div class="w-label">Active Govt Schemes</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page-home -->
+
+  <!-- =========================================================
+       PAGE: CROP ADVISORY
+  ========================================================== -->
+  <div class="page" id="page-advisory">
+    <div class="card">
+      <div class="card-title">
+        🌱 Crop Advisory System
+        <span class="badge">AI Powered</span>
+      </div>
+
+      <div class="form-grid">
+        <!-- State -->
+        <div class="form-group">
+          <label>State</label>
+          <select id="state">
+            <option value="">Select State</option>
+            <option>Uttar Pradesh</option>
+            <option>Maharashtra</option>
+            <option>Punjab</option>
+            <option>Madhya Pradesh</option>
+            <option>Rajasthan</option>
+            <option>Bihar</option>
+            <option>Karnataka</option>
+            <option>Andhra Pradesh</option>
+            <option>West Bengal</option>
+            <option>Haryana</option>
+            <option>Tamil Nadu</option>
+            <option>Gujarat</option>
+            <option>Odisha</option>
+            <option>Telangana</option>
+            <option>Jharkhand</option>
+            <option>Chhattisgarh</option>
+          </select>
+        </div>
+
+        <!-- Season -->
+        <div class="form-group">
+          <label>Season</label>
+          <select id="season">
+            <option value="">Select Season</option>
+            <option>Kharif (June–Oct)</option>
+            <option>Rabi (Nov–Mar)</option>
+            <option>Zaid (Mar–Jun)</option>
+          </select>
+        </div>
+
+        <!-- Soil -->
+        <div class="form-group">
+          <label>Soil Type</label>
+          <select id="soil">
+            <option value="">Select Soil</option>
+            <option>Alluvial Soil</option>
+            <option>Black/Regur Soil</option>
+            <option>Red &amp; Laterite Soil</option>
+            <option>Arid/Desert Soil</option>
+            <option>Saline/Alkaline Soil</option>
+            <option>Clayey Soil</option>
+            <option>Sandy Loam</option>
+          </select>
+        </div>
+
+        <!-- Land Area -->
+        <div class="form-group">
+          <label>Land Area (acres)</label>
+          <input type="number" id="land" placeholder="e.g. 2.5" min="0.1" step="0.1" />
+        </div>
+
+        <!-- Water Source -->
+        <div class="form-group">
+          <label>Water Source</label>
+          <select id="water">
+            <option value="">Select Water Source</option>
+            <option>Rain-fed only</option>
+            <option>Canal Irrigation</option>
+            <option>Borewell/Tubewell</option>
+            <option>River/Pond</option>
+            <option>Mixed</option>
+          </select>
+        </div>
+
+        <!-- Current Crop -->
+        <div class="form-group">
+          <label>Current Crop (if any)</label>
+          <input type="text" id="current_crop" placeholder="e.g. Wheat, Rice, or None" />
+        </div>
+
+        <!-- Extra Info -->
+        <div class="form-group full">
+          <label>Additional Information (optional)</label>
+          <textarea
+            id="extra_info"
+            placeholder="Any specific concerns? Budget constraints? Problems in previous season? Soil test results?"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <button class="btn btn-primary" onclick="getAdvisory()">
+          🌾 Get AI Crop Advisory
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div class="loading-bar" id="advisory-loading">
+        <div class="spinner"></div>
+        <span>Analyzing your farm conditions and generating personalized advisory...</span>
+      </div>
+
+      <!-- Output -->
+      <div class="advisory-box" id="advisory-output">
+        <div class="advisory-header">
+          <div class="advisory-icon">🤖</div>
+          <div>
+            <div class="advisory-title">AI Crop Advisory Report</div>
+            <div class="advisory-sub" id="advisory-meta">Based on your farm profile</div>
+          </div>
+        </div>
+        <div class="advisory-content" id="advisory-text"></div>
+      </div>
+    </div>
+  </div><!-- /page-advisory -->
+
+  <!-- =========================================================
+       PAGE: DISEASE DETECTION
+  ========================================================== -->
+  <div class="page" id="page-disease">
+    <div class="card">
+      <div class="card-title">
+        🔬 Crop Disease Detection
+        <span class="badge">AI Powered</span>
+      </div>
+
+      <div class="form-grid">
+        <!-- Crop Name -->
+        <div class="form-group">
+          <label>Crop Name</label>
+          <input type="text" id="dis_crop" placeholder="e.g. Wheat, Rice, Tomato, Cotton" />
+        </div>
+
+        <!-- Part Affected -->
+        <div class="form-group">
+          <label>Part Affected</label>
+          <select id="dis_part">
+            <option value="">Select Part</option>
+            <option>Leaves</option>
+            <option>Stem</option>
+            <option>Roots</option>
+            <option>Fruits/Pods</option>
+            <option>Flowers</option>
+            <option>Whole Plant</option>
+          </select>
+        </div>
+
+        <!-- Symptoms -->
+        <div class="form-group full">
+          <label>Describe Symptoms</label>
+          <textarea
+            id="dis_symptoms"
+            placeholder="Describe what you see: color changes, spots, wilting, lesions, pest damage, unusual growth..."
+          ></textarea>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="form-group full">
+          <label>Upload Crop Photo (optional)</label>
+          <div
+            class="upload-zone"
+            id="upload-zone"
+            onclick="document.getElementById('dis_image').click()"
+            ondragover="dragOver(event)"
+            ondragleave="dragLeave(event)"
+            ondrop="dropFile(event)"
+          >
+            <div style="font-size: 2rem">📷</div>
+            <p><strong>Click to upload</strong> or drag &amp; drop<br />JPG, PNG up to 5MB</p>
+          </div>
+          <input
+            type="file"
+            id="dis_image"
+            accept="image/*"
+            style="display: none"
+            onchange="handleImageUpload(event)"
+          />
+          <img id="preview-img" alt="Crop preview" />
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <button class="btn btn-primary" onclick="getDiseaseAnalysis()">
+          🔍 Analyze Disease
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div class="loading-bar" id="disease-loading">
+        <div class="spinner"></div>
+        <span>Analyzing symptoms and identifying possible diseases...</span>
+      </div>
+
+      <!-- Output -->
+      <div class="advisory-box" id="disease-output">
+        <div class="advisory-header">
+          <div class="advisory-icon">🔬</div>
+          <div>
+            <div class="advisory-title">Disease Analysis Report</div>
+            <div class="advisory-sub">Symptom-based diagnosis &amp; treatment plan</div>
+          </div>
+        </div>
+        <div class="advisory-content" id="disease-text"></div>
+      </div>
+    </div>
+  </div><!-- /page-disease -->
+
+  <!-- =========================================================
+       PAGE: MARKET & GOVT SCHEMES
+  ========================================================== -->
+  <div class="page" id="page-market">
+
+    <!-- Mandi Prices Card -->
+    <div class="card">
+      <div class="flex-between">
+        <div class="card-title" style="margin-bottom: 0">📊 Mandi Prices (Indicative)</div>
+        <span class="text-sm">Updated: Today</span>
+      </div>
+      <p class="text-sm mt-1" style="margin-bottom: 1.25rem">
+        Indicative prices based on typical mandi rates. Verify at local mandi before selling.
+      </p>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>Crop</th>
+            <th>State</th>
+            <th>Price (₹/Quintal)</th>
+            <th>Min</th>
+            <th>Max</th>
+            <th>Trend</th>
+          </tr>
+        </thead>
+        <tbody id="price-tbody">
+          <!-- Populated by renderMarketTable() in script.js -->
+        </tbody>
+      </table>
+      <div class="mt-2">
+        <button class="btn btn-outline" onclick="getMarketAnalysis()">
+          📈 Get AI Market Advice
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div class="loading-bar" id="market-loading">
+        <div class="spinner"></div>
+        <span>Fetching market insights...</span>
+      </div>
+
+      <!-- Output -->
+      <div class="advisory-box" id="market-output">
+        <div class="advisory-header">
+          <div class="advisory-icon">📊</div>
+          <div>
+            <div class="advisory-title">Market Advisory</div>
+            <div class="advisory-sub">Best time to sell &amp; price predictions</div>
+          </div>
+        </div>
+        <div class="advisory-content" id="market-text"></div>
+      </div>
+    </div>
+
+    <!-- Government Schemes Card -->
+    <div class="card">
+      <div class="card-title">🏛️ Government Schemes for Farmers</div>
+      <div class="scheme-grid">
+        <div class="scheme-card">
+          <h4>PM-KISAN Samman Nidhi</h4>
+          <p>₹6,000/year direct income support in 3 installments of ₹2,000 to eligible farmers.</p>
+          <span class="scheme-tag">Income Support</span>
+        </div>
+        <div class="scheme-card amber">
+          <h4>Pradhan Mantri Fasal Bima Yojana</h4>
+          <p>Crop insurance at very low premium (2% Kharif, 1.5% Rabi) covering natural disasters.</p>
+          <span class="scheme-tag amber-tag">Crop Insurance</span>
+        </div>
+        <div class="scheme-card sky">
+          <h4>PM Kisan Credit Card</h4>
+          <p>Short-term credit up to ₹3 lakh at 7% interest (4% with subvention) for farm inputs.</p>
+          <span class="scheme-tag sky-tag">Credit &amp; Finance</span>
+        </div>
+        <div class="scheme-card">
+          <h4>Soil Health Card Scheme</h4>
+          <p>Free soil testing and fertilizer recommendations to improve soil health and crop yield.</p>
+          <span class="scheme-tag">Soil Health</span>
+        </div>
+        <div class="scheme-card amber">
+          <h4>PM Krishi Sinchai Yojana</h4>
+          <p>Subsidies on drip/sprinkler irrigation: 55% for small farmers, 45% for others.</p>
+          <span class="scheme-tag amber-tag">Irrigation</span>
+        </div>
+        <div class="scheme-card sky">
+          <h4>eNAM – National Market</h4>
+          <p>Online trading platform connecting farmers directly to mandis across India.</p>
+          <span class="scheme-tag sky-tag">Market Access</span>
+        </div>
+      </div>
+      <div class="mt-2">
+        <button class="btn btn-primary" onclick="getSchemeAdvice()">
+          🏛️ Check My Eligibility (AI)
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div class="loading-bar" id="scheme-loading">
+        <div class="spinner"></div>
+        <span>Checking scheme eligibility...</span>
+      </div>
+
+      <!-- Output -->
+      <div class="advisory-box" id="scheme-output">
+        <div class="advisory-header">
+          <div class="advisory-icon">🏛️</div>
+          <div>
+            <div class="advisory-title">Scheme Eligibility Guide</div>
+            <div class="advisory-sub">Personalized scheme recommendations</div>
+          </div>
+        </div>
+        <div class="advisory-content" id="scheme-text"></div>
+      </div>
+    </div>
+
+  </div><!-- /page-market -->
+
+  <!-- =========================================================
+       PAGE: AI CHAT
+  ========================================================== -->
+  <div class="page" id="page-chat">
+    <div class="card">
+      <div class="card-title">
+        💬 AI Kisan Assistant
+        <span class="badge">Ask Anything</span>
+      </div>
+
+      <!-- Chat Messages Area -->
+      <div class="chat-container" id="chat-container">
+        <div class="chat-msg">
+          <div class="chat-avatar ai-avatar">🌾</div>
+          <div class="chat-bubble">
+            Namaste! I'm your AI farming assistant. Ask me anything about crops, diseases,
+            fertilizers, irrigation, market prices, or government schemes. I'm here to help! 🙏
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Row -->
+      <div class="chat-input-row">
+        <input
+          type="text"
+          id="chat-input"
+          placeholder="Ask me anything... e.g. 'When should I sow wheat in UP?'"
+          onkeydown="if(event.key === 'Enter') sendChat()"
+        />
+        <button class="btn btn-primary" onclick="sendChat()">Send ↗</button>
+      </div>
+
+      <!-- Quick Question Buttons -->
+      <div class="mt-1">
+        <p class="text-sm">Quick questions:</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px">
+          <button
+            class="btn btn-outline"
+            style="padding: 6px 12px; font-size: 0.78rem"
+            onclick="askQuick('Best fertilizer for rice in clay soil?')"
+          >
+            Rice fertilizer
+          </button>
+          <button
+            class="btn btn-outline"
+            style="padding: 6px 12px; font-size: 0.78rem"
+            onclick="askQuick('How to control aphids on wheat crop organically?')"
+          >
+            Pest control
+          </button>
+          <button
+            class="btn btn-outline"
+            style="padding: 6px 12px; font-size: 0.78rem"
+            onclick="askQuick('What is the MSP for wheat in 2024?')"
+          >
+            Wheat MSP
+          </button>
+          <button
+            class="btn btn-outline"
+            style="padding: 6px 12px; font-size: 0.78rem"
+            onclick="askQuick('How to apply for PM-KISAN scheme?')"
+          >
+            PM-KISAN apply
+          </button>
+          <button
+            class="btn btn-outline"
+            style="padding: 6px 12px; font-size: 0.78rem"
+            onclick="askQuick('How to improve soil fertility naturally?')"
+          >
+            Soil fertility
+          </button>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-chat -->
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer>
+    KisanMitra — Smart Crop Advisory for Small &amp; Marginal Farmers
+    &nbsp;|&nbsp; College Project &nbsp;|&nbsp; Powered by Claude AI
+  </footer>
+
+  <!-- External JavaScript (loaded at end of body for performance) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
